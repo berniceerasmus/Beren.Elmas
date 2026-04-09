@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Lesson — Beren | Teacher Benny 🌼</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #FF5757;
+      --orange: #FF8C42;
+      --yellow: #FFD166;
+      --green: #06D6A0;
+      --blue: #4D96FF;
+      --indigo: #7B5EA7;
+      --purple: #C77DFF;
+      --pink: #FF6EC7;
+      --bg: #FFF8F0;
+      --card: #FFFFFF;
+      --text: #1E1E2E;
+      --text-light: #6B6B8A;
+      --border: #EEEEF5;
+      --radius: 22px;
+      --shadow: 0 6px 28px rgba(0,0,0,0.07);
+      --shadow-hover: 0 14px 44px rgba(0,0,0,0.13);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── SCORE BAR ── */
+    .score-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF,#FF6EC7) 1;
+    }
+
+    .score-pts {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pts-label { font-size: 0.75rem; font-weight: 800; color: var(--text-light); text-transform: uppercase; letter-spacing: .8px; }
+
+    .score-pts-value {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg,var(--blue),var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .progress-wrap { flex: 1; max-width: 280px; }
+
+    .progress-label { font-size: 0.72rem; font-weight: 800; color: var(--text-light); text-align: center; margin-bottom: 4px; }
+
+    .progress-track {
+      height: 11px;
+      background: #F0EFF8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF);
+      border-radius: 10px;
+      transition: width .6s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .bar-btns { display: flex; gap: 8px; }
+
+    .btn-save, .btn-reset {
+      padding: 7px 18px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .btn-save  { background: linear-gradient(135deg,var(--green),#04B888); color: #fff; }
+    .btn-reset { background: #FFF0F0; color: var(--red); border: 2px solid #FFD0D0; }
+    .btn-save:hover  { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(6,214,160,.4); }
+    .btn-reset:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255,87,87,.2); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #FF5757 0%,#FF8C42 16%,#FFD166 32%,#06D6A0 48%,#4D96FF 64%,#7B5EA7 80%,#FF6EC7 100%);
+      padding: 64px 40px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.28);
+      border: 2px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 5px 20px;
+      border-radius: 50px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.8rem;
+      color: white;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      color: rgba(255,255,255,0.92);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero-topics {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .topic-chip {
+      background: rgba(255,255,255,0.22);
+      border: 2px solid rgba(255,255,255,0.42);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .hero-student {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.22);
+      border: 2px solid rgba(255,255,255,0.42);
+      border-radius: 50px;
+      padding: 8px 22px;
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .hero-avatar {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 920px; margin: 0 auto; padding: 40px 20px; }
+
+    /* ── SECTION CARDS ── */
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 36px 38px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+      border: 2.5px solid transparent;
+      transition: box-shadow .3s;
+      animation: fadeUp .55s ease both;
+    }
+
+    .section-card:hover { box-shadow: var(--shadow-hover); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* delay helpers */
+    .d1 { animation-delay: .08s; }
+    .d2 { animation-delay: .16s; }
+    .d3 { animation-delay: .24s; }
+    .d4 { animation-delay: .32s; }
+    .d5 { animation-delay: .40s; }
+    .d6 { animation-delay: .48s; }
+    .d7 { animation-delay: .56s; }
+    .d8 { animation-delay: .64s; }
+
+    /* colour themes */
+    .c-intro  { border-color: #DDD8FF; }
+    .c-warmup { border-color: #FFE9B0; }
+    .c-vocab  { border-color: #B8DCFF; }
+    .c-gram   { border-color: #B8EED8; }
+    .c-mc     { border-color: #E8CEFF; }
+    .c-fill   { border-color: #FFCAD4; }
+    .c-read   { border-color: #B0E8FF; }
+    .c-tf     { border-color: #FFE0A0; }
+    .c-unsc   { border-color: #BFFCE0; }
+
+    /* ── SECTION HEADERS ── */
+    .sec-header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+
+    .sec-icon {
+      width: 54px; height: 54px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .sec-title { font-family: 'Fredoka One', cursive; font-size: 1.75rem; }
+    .sec-sub   { font-size: .83rem; color: var(--text-light); font-weight: 700; margin-top: 2px; }
+
+    /* icon bg / title colours per section */
+    .c-intro  .sec-icon { background:#EEEAFF; } .c-intro  .sec-title { color:#5C4FC5; }
+    .c-warmup .sec-icon { background:#FFF3CC; } .c-warmup .sec-title { color:var(--orange); }
+    .c-vocab  .sec-icon { background:#E0EEFF; } .c-vocab  .sec-title { color:var(--blue); }
+    .c-gram   .sec-icon { background:#D8FFEE; } .c-gram   .sec-title { color:#04956A; }
+    .c-mc     .sec-icon { background:#F2E2FF; } .c-mc     .sec-title { color:var(--indigo); }
+    .c-fill   .sec-icon { background:#FFE4EC; } .c-fill   .sec-title { color:var(--red); }
+    .c-read   .sec-icon { background:#D8F4FF; } .c-read   .sec-title { color:#0096C7; }
+    .c-tf     .sec-icon { background:#FFF3D0; } .c-tf     .sec-title { color:#D4800A; }
+    .c-unsc   .sec-icon { background:#CFFFED; } .c-unsc   .sec-title { color:#00875C; }
+
+    .rainbow-line {
+      height: 4px;
+      background: linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF,#FF6EC7);
+      border-radius: 2px;
+      margin: 8px 0 26px;
+    }
+
+    /* ── INSTRUCTION BOX ── */
+    .instruction {
+      background: linear-gradient(135deg,#F6F0FF,#EDE6FF);
+      border-left: 4px solid var(--purple);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 18px;
+      margin-bottom: 22px;
+      font-size: .87rem;
+      font-weight: 700;
+      color: #3D2080;
+    }
+    .instruction em { color: var(--text-light); font-style: normal; font-weight: 600; }
+
+    /* ── INTRO CARDS ── */
+    .intro-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .intro-item {
+      background: linear-gradient(135deg,#FAFAFA,#F5F4FF);
+      border: 2px solid #E8E4FF;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .intro-emoji { font-size: 2rem; flex-shrink: 0; }
+    .intro-name  { font-family: 'Fredoka One',cursive; font-size: 1.05rem; color: #5C4FC5; margin-bottom: 4px; }
+    .intro-desc  { font-size: .86rem; line-height: 1.65; color: var(--text-light); }
+    .intro-desc strong { color: var(--text); }
+
+    /* ── WARM UP GRID ── */
+    .wu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .wu-item {
+      background: #FFFCF0;
+      border: 2px solid #FFE9A8;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .wu-q {
+      font-weight: 800;
+      font-size: .93rem;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .wu-input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 2.5px solid #FFE0A0;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .93rem;
+      font-weight: 700;
+      background: white;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .wu-input:focus { border-color: var(--orange); }
+
+    /* ── VOCABULARY ── */
+    .vocab-section-title {
+      font-size: .86rem; font-weight: 800; color: var(--blue);
+      text-transform: uppercase; letter-spacing: .5px;
+      margin-bottom: 14px; margin-top: 4px;
+    }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(130px,1fr)); gap: 14px; }
+
+    .vocab-card {
+      background: #F5FAFF;
+      border: 2.5px solid #DCEEff;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      transition: all .3s;
+    }
+    .vocab-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(77,150,255,.2); border-color: var(--blue); }
+
+    .vocab-emoji-box {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg,#E8F3FF,#D4E8FF);
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+    }
+
+    .vocab-word { font-family: 'Fredoka One',cursive; font-size: .98rem; color: var(--blue); margin-bottom: 3px; }
+    .vocab-type { font-size: .7rem; color: var(--text-light); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 9px; }
+
+    .btn-speak {
+      background: linear-gradient(135deg,var(--blue),var(--indigo));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 5px 13px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-speak:hover { transform: scale(1.06); box-shadow: 0 4px 14px rgba(77,150,255,.45); }
+
+    .vocab-divider { margin: 22px 0 18px; border: none; border-top: 2px dashed #E0EEFF; }
+
+    /* ── GRAMMAR BOXES ── */
+    .gram-box {
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+
+    .gram-box-green { background: linear-gradient(135deg,#EFFFEE,#E4FFF0); border: 2px solid #ACE8C0; }
+    .gram-box-blue  { background: linear-gradient(135deg,#EFF5FF,#E4EEFF); border: 2px solid #ACCAFF; }
+    .gram-box-purple{ background: linear-gradient(135deg,#F6EEFF,#F0E8FF); border: 2px solid #D8B8FF; }
+
+    .gram-rule {
+      font-family: 'Fredoka One',cursive;
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+    }
+    .gram-rule-green { color: #0B7A4F; }
+    .gram-rule-blue  { color: #1456A0; }
+    .gram-rule-purple{ color: #5C2A9C; }
+
+    .gram-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    .chip {
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-size: .88rem;
+      font-weight: 800;
+      border: 2px solid;
+    }
+    .chip-blue   { background:#EFF6FF; color:#1456A0; border-color:#B0CCFF; }
+    .chip-purple { background:#F5EEFF; color:#5C2A9C; border-color:#CCAAFF; }
+    .chip-red    { background:#FFF0F2; color:var(--red); border-color:#FFBBC8; }
+
+    .gram-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      margin-top: 12px;
+    }
+    .gram-table th {
+      background: #D4FFE8;
+      padding: 10px 14px;
+      text-align: left;
+      color: #0B7A4F;
+      font-weight: 800;
+    }
+    .gram-table td { padding: 8px 14px; border-bottom: 1px solid #D4FFEA; }
+    .gram-table tr:last-child td { border-bottom: none; }
+
+    .prep-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 14px; }
+
+    .prep-card {
+      background: white;
+      border: 2px solid #DDD8FF;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .prep-pic {
+      width: 76px; height: 56px;
+      background: linear-gradient(135deg,#EEF0FF,#E8ECFF);
+      border-radius: 10px;
+      margin: 0 auto 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .prep-word    { font-family: 'Fredoka One',cursive; font-size: .95rem; color: var(--indigo); }
+    .prep-example { font-size: .74rem; color: var(--text-light); margin-top: 4px; line-height: 1.5; }
+
+    /* ── MULTIPLE CHOICE ── */
+    .mc-card {
+      background: #F9F8FF;
+      border: 2.5px solid #E8E2FF;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      transition: all .25s;
+    }
+    .mc-card.ok  { background: #F0FFF8; border-color: #A8E8CC; }
+    .mc-card.bad { background: #FFF4F5; border-color: #FFC0C8; }
+
+    .mc-num  { font-size: .73rem; font-weight: 900; color: var(--indigo); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; }
+    .mc-q    { font-size: .98rem; font-weight: 800; margin-bottom: 14px; line-height: 1.55; }
+
+    .mc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .mc-opt {
+      background: white;
+      border: 2.5px solid #DDD8FF;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: left;
+      color: var(--text);
+    }
+    .mc-opt:hover:not(:disabled) { border-color: var(--purple); background: #F8EEFF; transform: translateX(4px); }
+    .mc-opt.opt-ok  { background: #EDFFF6; border-color: var(--green); color: #0B6B4A; }
+    .mc-opt.opt-bad { background: #FFF0F2; border-color: var(--red); color: #C02030; }
+    .mc-opt:disabled { cursor: default; }
+
+    .mc-fb { margin-top: 10px; font-size: .85rem; font-weight: 800; display: none; }
+    .mc-fb.show { display: block; }
+    .mc-fb.fb-ok  { color: #0B6B4A; }
+    .mc-fb.fb-bad { color: #C02030; }
+
+    /* ── FILL IN GAPS ── */
+    .fill-sent {
+      background: #FFF5F7;
+      border: 2.5px solid #FFD0DC;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      font-size: .97rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 2.2;
+    }
+
+    .fill-inp {
+      border: none;
+      border-bottom: 3px solid var(--red);
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-size: .97rem;
+      font-weight: 800;
+      color: var(--red);
+      min-width: 90px;
+      padding: 2px 6px;
+      outline: none;
+      text-align: center;
+    }
+    .fill-inp.inp-ok  { color: var(--green); border-bottom-color: var(--green); }
+    .fill-inp.inp-bad { color: var(--red); }
+
+    .word-bank-box {
+      background: #FFF0F4;
+      border: 2.5px dashed #FFB8CC;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .wb-title { font-size: .8rem; font-weight: 900; color: var(--red); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 10px; }
+    .wb-words { display: flex; flex-wrap: wrap; gap: 9px; }
+    .wb-word  { background: white; border: 2px solid #FFB8CC; border-radius: 50px; padding: 5px 14px; font-size: .88rem; font-weight: 800; color: var(--red); }
+
+    .fill-part-title { font-family: 'Fredoka One',cursive; font-size: 1.08rem; color: var(--red); margin: 24px 0 8px; }
+
+    .btn-check {
+      border: none;
+      border-radius: 50px;
+      padding: 11px 30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .93rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .22s;
+      margin-top: 12px;
+      color: white;
+    }
+    .btn-check:hover { transform: translateY(-2px); }
+    .btn-check-red    { background: linear-gradient(135deg,var(--red),#FF4580); }
+    .btn-check-red:hover    { box-shadow: 0 6px 20px rgba(255,87,87,.4); }
+    .btn-check-green  { background: linear-gradient(135deg,var(--green),#04A880); }
+    .btn-check-green:hover  { box-shadow: 0 6px 20px rgba(6,214,160,.4); }
+    .btn-check-teal   { background: linear-gradient(135deg,#00B4D8,#0096C7); }
+    .btn-check-teal:hover   { box-shadow: 0 6px 20px rgba(0,180,216,.4); }
+
+    /* ── READING ── */
+    .reading-passage {
+      background: linear-gradient(135deg,#EEF8FF,#E5F3FF);
+      border: 2.5px solid #AADDFF;
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      font-size: .98rem;
+      line-height: 2;
+      font-weight: 600;
+      color: #1A3A5C;
+    }
+
+    .passage-title { font-family:'Fredoka One',cursive; font-size:1.25rem; color:#0096C7; margin-bottom:14px; }
+
+    .hl { background: #FFE680; border-radius: 4px; padding: 1px 5px; }
+
+    .read-q {
+      background: white;
+      border: 2.5px solid #AADDFF;
+      border-radius: 14px;
+      padding: 17px 20px;
+      margin-bottom: 13px;
+    }
+
+    .read-q-text { font-weight: 800; font-size: .93rem; color: #006B9E; margin-bottom: 9px; }
+
+    .read-ans {
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 14px;
+      border: 2.5px solid #AADDFF;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .93rem;
+      font-weight: 700;
+      resize: vertical;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .read-ans:focus { border-color: #0096C7; }
+
+    /* ── TRUE / FALSE ── */
+    .tf-card {
+      background: #FFFCF0;
+      border: 2.5px solid #FFE4A0;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      transition: all .25s;
+    }
+    .tf-card.ok  { background: #F0FFF8; border-color: #A8E8CC; }
+    .tf-card.bad { background: #FFF4F5; border-color: #FFC0C8; }
+
+    .tf-num  { font-size: .72rem; font-weight: 900; color: #D4800A; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .tf-stmt { font-size: .96rem; font-weight: 800; margin-bottom: 12px; }
+
+    .tf-btns { display: flex; gap: 10px; max-width: 240px; }
+
+    .tf-btn {
+      flex: 1;
+      border: 2.5px solid;
+      border-radius: 12px;
+      padding: 9px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .2s;
+      background: white;
+    }
+    .tf-t { color: #0B6B4A; border-color: #A8E8CC; }
+    .tf-f { color: var(--red); border-color: #FFB8C4; }
+    .tf-t:hover:not(:disabled) { background: #EDFFF6; transform: scale(1.04); }
+    .tf-f:hover:not(:disabled) { background: #FFF0F2; transform: scale(1.04); }
+    .tf-btn:disabled { cursor: default; }
+    .tf-btn.opt-ok   { background: #EDFFF6; border-color: var(--green); }
+    .tf-btn.opt-bad  { background: #FFF0F2; border-color: var(--red); }
+
+    .tf-fb { margin-top: 9px; font-size: .84rem; font-weight: 800; display: none; }
+    .tf-fb.show { display: block; }
+    .tf-fb.fb-ok  { color: #0B6B4A; }
+    .tf-fb.fb-bad { color: #C02030; }
+
+    /* ── UNSCRAMBLE ── */
+    .uns-row {
+      background: #F2FFFB;
+      border: 2.5px solid #A8F0D8;
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .uns-scram {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: #00875C;
+      min-width: 120px;
+      letter-spacing: 2px;
+    }
+
+    .uns-arrow { color: var(--text-light); font-weight: 800; font-size: 1rem; }
+
+    .uns-inp {
+      border: none;
+      border-bottom: 3px solid #00875C;
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-size: .97rem;
+      font-weight: 800;
+      color: #00875C;
+      min-width: 100px;
+      padding: 2px 6px;
+      outline: none;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .uns-inp.inp-ok  { color: var(--green); border-bottom-color: var(--green); }
+    .uns-inp.inp-bad { color: var(--red); border-bottom-color: var(--red); }
+
+    /* ── NOTIFICATION ── */
+    .notif {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: white;
+      border-radius: 14px;
+      padding: 13px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.14);
+      font-weight: 800; font-size: .88rem;
+      z-index: 500;
+      transform: translateX(220px);
+      opacity: 0;
+      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .notif.show { transform: translateX(0); opacity: 1; }
+    .notif.n-ok  { border-left: 4px solid var(--green); }
+    .notif.n-bad { border-left: 4px solid var(--red); }
+
+    /* ── CELEBRATION ── */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 998;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .overlay.show { opacity: 1; pointer-events: all; }
+
+    .modal {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(0);
+      background: white;
+      border-radius: 28px;
+      padding: 44px 54px;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0,0,0,.2);
+      z-index: 999;
+      transition: transform .5s cubic-bezier(.34,1.56,.64,1);
+    }
+    .modal.show { transform: translate(-50%,-50%) scale(1); }
+    .modal-emoji { font-size: 4.2rem; margin-bottom: 10px; }
+    .modal-title { font-family: 'Fredoka One', cursive; font-size: 2.1rem; margin-bottom: 6px; background: linear-gradient(135deg,var(--orange),var(--red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .modal-score { font-size: 1.1rem; font-weight: 700; color: var(--text-light); margin-bottom: 24px; }
+    .modal-close { background: linear-gradient(135deg,var(--blue),var(--purple)); color: white; border: none; border-radius: 50px; padding: 13px 34px; font-family: 'Nunito',sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; }
+
+    /* ── POINTS TOAST ── */
+    .pts-toast {
+      position: fixed;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.85rem;
+      pointer-events: none;
+      z-index: 300;
+      animation: floatUp 1.4s ease both;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translateY(0)   scale(1); }
+      100% { opacity: 0; transform: translateY(-82px) scale(1.35); }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 44px 20px;
+      border-top: 4px solid transparent;
+      border-image: linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF,#FF6EC7) 1;
+      margin-top: 12px;
+    }
+    .footer-brand { font-family: 'Fredoka One',cursive; font-size: 1.4rem; background: linear-gradient(135deg,var(--orange),var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    .footer-sub   { font-size: .84rem; color: var(--text-light); font-weight: 700; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .wu-grid  { grid-template-columns: 1fr; }
+      .mc-opts  { grid-template-columns: 1fr; }
+      .prep-grid{ grid-template-columns: repeat(2,1fr); }
+      .hero h1  { font-size: 2.6rem; }
+      .score-bar{ flex-wrap: wrap; gap: 8px; }
+      .progress-wrap { order: 3; flex: none; width: 100%; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ SCORE BAR ═══════════════════════════ -->
+<div class="score-bar">
+  <div class="score-pts">
+    <div>
+      <div class="score-pts-label">⭐ Points</div>
+      <div class="score-pts-value" id="scoreVal">0 pts</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label" id="progLabel">0% Complete</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+  <div class="bar-btns">
+    <button class="btn-save"  onclick="saveProgress()">💾 Save</button>
+    <button class="btn-reset" onclick="confirmReset()">🔄 Reset</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📚 English Lesson • A1 Level</div>
+    <h1>Let's Learn English! 🌈</h1>
+    <p class="hero-subtitle">Grammar · Vocabulary · Fun Activities</p>
+    <div class="hero-topics">
+      <span class="topic-chip">🔤 Singular &amp; Plural</span>
+      <span class="topic-chip">📍 Prepositions of Place</span>
+      <span class="topic-chip">👆 This / These</span>
+      <span class="topic-chip">🦁 Animals</span>
+    </div>
+    <div class="hero-student">
+      <div class="hero-avatar">👧</div>
+      <span>Student: Beren</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ MAIN ═══════════════════════════ -->
+<div class="container">
+
+  <!-- ── INTRODUCTION ── -->
+  <div class="section-card c-intro d1">
+    <div class="sec-header">
+      <div class="sec-icon">🎯</div>
+      <div>
+        <div class="sec-title">Introduction</div>
+        <div class="sec-sub">What we are learning today</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+
+    <div class="intro-list">
+      <div class="intro-item">
+        <div class="intro-emoji">🔤</div>
+        <div>
+          <div class="intro-name">Singular &amp; Plural Nouns</div>
+          <div class="intro-desc">We use <strong>singular</strong> for one thing and <strong>plural</strong> for more than one. Most plurals are made by adding <strong>-s</strong> or <strong>-es</strong>.<br><em>(Tekil: bir nesne | Çoğul: birden fazla nesne)</em></div>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-emoji">👆</div>
+        <div>
+          <div class="intro-name">This / These &amp; is / are</div>
+          <div class="intro-desc"><strong>This is</strong> → one thing near you. &nbsp;<strong>These are</strong> → more than one thing near you.<br><em>(This is = Bu bir | These are = Bunlar)</em></div>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-emoji">📍</div>
+        <div>
+          <div class="intro-name">Prepositions of Place</div>
+          <div class="intro-desc">Words that tell us <strong>where</strong> something is: <em>on, in, under, next to, behind, in front of.</em><br><em>(Yer bildiren edatlar — bir şeyin nerede olduğunu anlatır)</em></div>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-emoji">🦁</div>
+        <div>
+          <div class="intro-name">Animals Vocabulary</div>
+          <div class="intro-desc">Practise animal names in English. Press <strong>🔊 Listen</strong> on any word to hear how it sounds — female voice, natural speed!<br><em>(Hayvan isimlerini öğren. Sesi duymak için 🔊 Listen butonuna bas!)</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WARM UP ── -->
+  <div class="section-card c-warmup d2">
+    <div class="sec-header">
+      <div class="sec-icon">☀️</div>
+      <div>
+        <div class="sec-title">Warm Up</div>
+        <div class="sec-sub">Let's get started with some easy questions!</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">✏️ Answer all questions with a full sentence! &nbsp;<em>(Tam cümle yaz!)</em></div>
+
+    <div class="wu-grid">
+      <div class="wu-item">
+        <div class="wu-q">1. What day is today? 📅</div>
+        <input type="text" class="wu-input" id="wu1" placeholder="Today is ___________" oninput="saveAuto()">
+      </div>
+      <div class="wu-item">
+        <div class="wu-q">2. What is the date today? 🗓️</div>
+        <input type="text" class="wu-input" id="wu2" placeholder="Today is the __________" oninput="saveAuto()">
+      </div>
+      <div class="wu-item">
+        <div class="wu-q">3. How is the weather today? 🌤️</div>
+        <input type="text" class="wu-input" id="wu3" placeholder="Today it is __________" oninput="saveAuto()">
+      </div>
+      <div class="wu-item">
+        <div class="wu-q">4. How are you today? 😊</div>
+        <input type="text" class="wu-input" id="wu4" placeholder="I am _______________" oninput="saveAuto()">
+      </div>
+      <div class="wu-item">
+        <div class="wu-q">5. What is your favourite animal? 🐾</div>
+        <input type="text" class="wu-input" id="wu5" placeholder="My favourite animal is ___" oninput="saveAuto()">
+      </div>
+      <div class="wu-item">
+        <div class="wu-q">6. How many subjects do you have? 📚</div>
+        <input type="text" class="wu-input" id="wu6" placeholder="I have ___ subjects" oninput="saveAuto()">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── VOCABULARY CHECK ── -->
+  <div class="section-card c-vocab d3">
+    <div class="sec-header">
+      <div class="sec-icon">📖</div>
+      <div>
+        <div class="sec-title">Vocabulary Check</div>
+        <div class="sec-sub">Animals &amp; Objects — press 🔊 Listen to hear each word!</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+
+    <div class="vocab-section-title">🐾 Animals <span style="color:var(--text-light);text-transform:none;font-weight:600;">(Hayvanlar)</span></div>
+    <div class="vocab-grid" id="animalGrid"></div>
+
+    <hr class="vocab-divider">
+
+    <div class="vocab-section-title">🏠 Objects <span style="color:var(--text-light);text-transform:none;font-weight:600;">(Nesneler)</span></div>
+    <div class="vocab-grid" id="objectGrid"></div>
+  </div>
+
+  <!-- ── GRAMMAR FOCUS ── -->
+  <div class="section-card c-gram d3">
+    <div class="sec-header">
+      <div class="sec-icon">📝</div>
+      <div>
+        <div class="sec-title">Grammar Focus</div>
+        <div class="sec-sub">Rules to remember — study carefully!</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+
+    <!-- THIS / THESE -->
+    <div class="gram-box gram-box-green">
+      <div class="gram-rule gram-rule-green">👆 This / These + is / are</div>
+      <div style="font-size:.87rem;color:#0B7A4F;font-weight:700;margin-bottom:10px;">Use <strong>THIS IS</strong> for <em>one</em> thing near you. Use <strong>THESE ARE</strong> for <em>more than one</em>.</div>
+      <div class="gram-chips">
+        <div class="chip chip-blue">This is a cat. 🐱</div>
+        <div class="chip chip-blue">This is a snake. 🐍</div>
+        <div class="chip chip-purple">These are cats. 🐱🐱</div>
+        <div class="chip chip-purple">These are snakes. 🐍🐍</div>
+        <div class="chip chip-blue">This is a shoe. 👟</div>
+        <div class="chip chip-purple">These are shoes. 👟👟</div>
+      </div>
+    </div>
+
+    <!-- SINGULAR / PLURAL -->
+    <div class="gram-box gram-box-blue">
+      <div class="gram-rule gram-rule-blue">🔤 Singular &amp; Plural Nouns</div>
+      <div style="font-size:.87rem;color:#1456A0;font-weight:700;margin-bottom:4px;">Add <strong>-s</strong> for most nouns. Add <strong>-es</strong> for nouns ending in -s, -sh, -ch, -x, -z. Some nouns are <strong>irregular</strong>! <em style="color:var(--text-light);">(Kuraldışı çoğullar)</em></div>
+      <table class="gram-table">
+        <thead><tr><th>Singular</th><th>Plural</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>cat</td><td style="font-weight:800;color:var(--indigo)">cats</td><td style="color:var(--text-light);font-size:.82rem;">+ s</td></tr>
+          <tr><td>dog</td><td style="font-weight:800;color:var(--indigo)">dogs</td><td style="color:var(--text-light);font-size:.82rem;">+ s</td></tr>
+          <tr><td>box</td><td style="font-weight:800;color:var(--indigo)">boxes</td><td style="color:var(--text-light);font-size:.82rem;">+ es</td></tr>
+          <tr><td>brush</td><td style="font-weight:800;color:var(--indigo)">brushes</td><td style="color:var(--text-light);font-size:.82rem;">+ es</td></tr>
+          <tr><td>child</td><td style="font-weight:800;color:var(--red)">children</td><td style="color:var(--red);font-size:.82rem;">irregular ⚠️</td></tr>
+          <tr><td>mouse</td><td style="font-weight:800;color:var(--red)">mice</td><td style="color:var(--red);font-size:.82rem;">irregular ⚠️</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PREPOSITIONS -->
+    <div class="gram-box gram-box-purple">
+      <div class="gram-rule gram-rule-purple">📍 Prepositions of Place</div>
+      <div style="font-size:.87rem;color:#5C2A9C;font-weight:700;margin-bottom:4px;">These words tell us <strong>where</strong> something or someone is. <em style="color:var(--text-light);">(Bir şeyin nerede olduğunu söyler)</em></div>
+      <div class="prep-grid">
+        <div class="prep-card"><div class="prep-pic">📦⬆️</div><div class="prep-word">on</div><div class="prep-example">The book is <strong>on</strong> the table.</div></div>
+        <div class="prep-card"><div class="prep-pic">📦🔲</div><div class="prep-word">in</div><div class="prep-example">The cat is <strong>in</strong> the box.</div></div>
+        <div class="prep-card"><div class="prep-pic">📦⬇️</div><div class="prep-word">under</div><div class="prep-example">The dog is <strong>under</strong> the chair.</div></div>
+        <div class="prep-card"><div class="prep-pic">↔️📦</div><div class="prep-word">next to</div><div class="prep-example">The lamp is <strong>next to</strong> the sofa.</div></div>
+        <div class="prep-card"><div class="prep-pic">📦⬅️</div><div class="prep-word">behind</div><div class="prep-example">The ball is <strong>behind</strong> the door.</div></div>
+        <div class="prep-card"><div class="prep-pic">➡️📦</div><div class="prep-word">in front of</div><div class="prep-example">She is <strong>in front of</strong> the school.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MULTIPLE CHOICE ── -->
+  <div class="section-card c-mc d4">
+    <div class="sec-header">
+      <div class="sec-icon">🎯</div>
+      <div>
+        <div class="sec-title">Multiple Choice</div>
+        <div class="sec-sub">Choose the correct answer! +10 points ⭐ each correct answer</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🎮 Choose the best answer for each question. <em>(En doğru şıkkı seç!)</em></div>
+    <div id="mcContainer"></div>
+  </div>
+
+  <!-- ── FILL IN THE GAPS ── -->
+  <div class="section-card c-fill d5">
+    <div class="sec-header">
+      <div class="sec-icon">✍️</div>
+      <div>
+        <div class="sec-title">Fill in the Gaps</div>
+        <div class="sec-sub">Complete the sentences! +10 points ⭐ each correct answer</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+
+    <!-- Part A -->
+    <div class="fill-part-title">Part A — Use the Word Bank 📋</div>
+    <div class="instruction"><em>(Kelime kutusunu kullan!)</em> Use the words from the box to complete the sentences below.</div>
+    <div class="word-bank-box">
+      <div class="wb-title">📦 Word Bank</div>
+      <div class="wb-words" id="wordBank"></div>
+    </div>
+    <div id="fillA"></div>
+    <button class="btn-check btn-check-red" onclick="checkFillA()">✅ Check Part A</button>
+
+    <!-- Part B -->
+    <div class="fill-part-title" style="margin-top:32px;">Part B — No Word Bank! 💪</div>
+    <div class="instruction"><em>(Kelime kutusu yok — aklından yaz!)</em> Complete the sentences on your own.</div>
+    <div id="fillB"></div>
+    <button class="btn-check btn-check-red" onclick="checkFillB()">✅ Check Part B</button>
+  </div>
+
+  <!-- ── READING & WRITING ── -->
+  <div class="section-card c-read d6">
+    <div class="sec-header">
+      <div class="sec-icon">📰</div>
+      <div>
+        <div class="sec-title">Reading &amp; Writing</div>
+        <div class="sec-sub">Read the passage, then answer the questions!</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">📖 Read the story carefully, then write your answers below. <em>(Hikayeyi dikkatlice oku, sonra soruları yanıtla.)</em></div>
+
+    <div class="reading-passage">
+      <div class="passage-title">🌿 A Day at the Zoo</div>
+      <p>
+        Today, my family and I are at the <span class="hl">zoo</span>. There are many animals here.
+        <span class="hl">Next to</span> the entrance, there is a big <span class="hl">elephant</span>.
+        Two <span class="hl">monkeys</span> are sitting <span class="hl">on</span> a tree.
+        A small <span class="hl">rabbit</span> is hiding <span class="hl">under</span> a bush.
+        There is a <span class="hl">giraffe</span> standing <span class="hl">behind</span> the tall trees.
+        <span class="hl">In front of</span> me, I can see three <span class="hl">penguins</span> walking in a line.
+        <span class="hl">Next to</span> the penguins, there is a <span class="hl">parrot</span> in a cage.
+        The parrot is very <span class="hl">colourful</span> — it is <span class="hl">red</span>, <span class="hl">blue</span> and <span class="hl">green</span>.
+        Under the parrot's cage there are two small <span class="hl">frogs</span>.
+        It is a beautiful day! I love the zoo. 🌟
+      </p>
+    </div>
+
+    <p style="font-family:'Fredoka One',cursive;font-size:1.08rem;color:#0096C7;margin-bottom:16px;">✏️ Answer the questions in full sentences:</p>
+    <div id="readingQs"></div>
+  </div>
+
+  <!-- ── TRUE OR FALSE ── -->
+  <div class="section-card c-tf d6">
+    <div class="sec-header">
+      <div class="sec-icon">✔️</div>
+      <div>
+        <div class="sec-title">True or False</div>
+        <div class="sec-sub">Read each sentence and decide! +10 points ⭐ each</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">👀 Is the sentence TRUE ✅ or FALSE ❌? <em>(Doğru mu yanlış mı?)</em></div>
+    <div id="tfContainer"></div>
+  </div>
+
+  <!-- ── UNSCRAMBLE ── -->
+  <div class="section-card c-unsc d7">
+    <div class="sec-header">
+      <div class="sec-icon">🔀</div>
+      <div>
+        <div class="sec-title">Unscramble the Words</div>
+        <div class="sec-sub">Put the letters in the correct order! +10 points ⭐ each</div>
+      </div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🔡 Each animal name is mixed up. Write the correct word! <em>(Karışık harfleri doğru kelimeye çevir!)</em></div>
+    <div id="unsContainer"></div>
+    <button class="btn-check btn-check-green" onclick="checkUnscramble()">✅ Check Answers</button>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <div class="footer-brand">Created by Teacher Benny 🌼🤓</div>
+  <div class="footer-sub">English Lessons for Young Learners &nbsp;•&nbsp; A1 Level</div>
+</div>
+
+<!-- ── NOTIFICATION ── -->
+<div class="notif" id="notif"></div>
+
+<!-- ── CELEBRATION MODAL ── -->
+<div class="overlay" id="overlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-emoji" id="mEmoji">🎉</div>
+  <div class="modal-title" id="mTitle">Amazing!</div>
+  <div class="modal-score" id="mScore"></div>
+  <button class="modal-close" onclick="closeModal()">🌈 Continue!</button>
+</div>
+
+<script>
+// ╔═══════════════════════════════════════════╗
+// ║                  DATA                     ║
+// ╚═══════════════════════════════════════════╝
+
+const animals = [
+  { word:"Snake",     emoji:"🐍" }, { word:"Duck",      emoji:"🦆" },
+  { word:"Mouse",     emoji:"🐭" }, { word:"Hippo",     emoji:"🦛" },
+  { word:"Monkey",    emoji:"🐒" }, { word:"Chicken",   emoji:"🐔" },
+  { word:"Elephant",  emoji:"🐘" }, { word:"Lion",      emoji:"🦁" },
+  { word:"Giraffe",   emoji:"🦒" }, { word:"Tiger",     emoji:"🐯" },
+  { word:"Rabbit",    emoji:"🐰" }, { word:"Penguin",   emoji:"🐧" },
+  { word:"Dolphin",   emoji:"🐬" }, { word:"Parrot",    emoji:"🦜" },
+  { word:"Frog",      emoji:"🐸" },
+];
+
+const objects = [
+  { word:"Helicopter", emoji:"🚁", type:"noun" }, { word:"Motorcycle", emoji:"🏍️", type:"noun" },
+  { word:"Clock",      emoji:"🕐", type:"noun"  }, { word:"Seashells",  emoji:"🐚", type:"plural noun" },
+  { word:"Sock",       emoji:"🧦", type:"noun"  }, { word:"Shoes",      emoji:"👟", type:"plural noun" },
+  { word:"Chair",      emoji:"🪑", type:"noun"  }, { word:"Lamp",       emoji:"💡", type:"noun" },
+  { word:"Bookcase",   emoji:"📚", type:"noun"  },
+];
+
+const mcData = [
+  { q:"_______ is a cat.",                                     opts:["This","These","There","Those"],          ans:0 },
+  { q:"_______ are dogs.",                                     opts:["This","Is","These","That"],              ans:2 },
+  { q:"There _______ a lamp on the bookcase.",                 opts:["are","am","is","were"],                  ans:2 },
+  { q:"There _______ three monkeys in the tree.",              opts:["is","am","are","be"],                    ans:2 },
+  { q:"The cat is _______ the chair.",                         opts:["on","under","next to","behind"],         ans:1 },
+  { q:"The book is _______ the table.",                        opts:["under","behind","in front of","on"],     ans:3 },
+  { q:"These _______ seashells.",                              opts:["is","am","was","are"],                   ans:3 },
+  { q:"I can see two _______.",                                opts:["giraffe","giraffes","a giraffe","giraffs"], ans:1 },
+  { q:"_______ is a helicopter.",                              opts:["These","Those","This","There"],          ans:2 },
+  { q:"She is standing _______ the door.",                     opts:["in front of","on","under","behind"],     ans:0 },
+  { q:"One sock → Two _______.",                               opts:["sock","sockies","sock's","socks"],       ans:3 },
+  { q:"The rabbit is hiding _______ the bush.",                opts:["on","next to","under","above"],          ans:2 },
+  { q:"_______ are penguins.",                                 opts:["This","There","Is","These"],             ans:3 },
+  { q:"The parrot is _______ the cage.",                       opts:["under","in","on top","next to"],         ans:1 },
+  { q:"The dog is sitting _______ the sofa.",                  opts:["behind","in front of","next to","all of these"], ans:3 },
+];
+
+const wbWords  = ["This","These","is","under","on"];
+
+const fillAData = [
+  { sent:"_______ is a snake.",                              ans:"This"  },
+  { sent:"_______ are three ducks.",                         ans:"These" },
+  { sent:"The cat is _______ the chair.",                    ans:"under" },
+  { sent:"There _______ a lamp on the bookcase.",            ans:"is"    },
+  { sent:"The monkey is sitting _______ the tree.",          ans:"on"    },
+];
+
+const fillBData = [
+  { sent:"_______ are elephants.",                           ans:"These"      },
+  { sent:"The book is _______ the table.",                   ans:"on"         },
+  { sent:"There _______ two rabbits in the garden.",         ans:"are"        },
+  { sent:"The dog is _______ the sofa.",                     ans:"under"      },
+  { sent:"_______ is a giraffe.",                            ans:"This"       },
+  { sent:"She is standing _______ the door.",                ans:"in front of"},
+  { sent:"There _______ a clock on the wall.",               ans:"is"         },
+  { sent:"The parrot is _______ the cage.",                  ans:"in"         },
+  { sent:"_______ are chairs in the classroom.",             ans:"These"      },
+  { sent:"The penguin is _______ the rock.",                 ans:"next to"    },
+];
+
+const readingQs = [
+  "Where is the family today?",
+  "What animal is next to the entrance?",
+  "Where are the two monkeys?",
+  "Where is the small rabbit?",
+  "How many penguins are there?",
+  "Where are the penguins going?",
+  "What is next to the penguins?",
+  "What colours is the parrot?",
+  "Where are the two frogs?",
+  "Does the writer enjoy the zoo? How do you know?",
+];
+
+const tfData = [
+  { stmt:"This is a duck. (one duck)",                              ans: true  },
+  { stmt:"These is monkeys. (many monkeys)",                        ans: false },
+  { stmt:"There are two elephants in the zoo.",                     ans: false }, // passage: one elephant
+  { stmt:"The cat is on the chair. (cat sitting on top)",           ans: true  },
+  { stmt:"These are a snake. (one snake)",                          ans: false },
+  { stmt:"The book is under the table. (book below the table)",     ans: true  },
+  { stmt:"There is three penguins.",                                ans: false },
+  { stmt:"The lamp is next to the bookcase.",                       ans: true  },
+  { stmt:"This are shoes. (one pair of shoes)",                     ans: false },
+  { stmt:"The rabbit is under the bush.",                           ans: true  },
+];
+
+const unsData = [
+  { sc:"EKANS",    ans:"SNAKE"    },
+  { sc:"KUCD",     ans:"DUCK"     },
+  { sc:"OUESM",    ans:"MOUSE"    },
+  { sc:"PPOIH",    ans:"HIPPO"    },
+  { sc:"KNOMEY",   ans:"MONKEY"   },
+  { sc:"KCHENIC",  ans:"CHICKEN"  },
+  { sc:"LGAOITRLE",ans:"ALLIGATOR"},
+  { sc:"NHOIPLD",  ans:"DOLPHIN"  },
+  { sc:"NIPNEUG",  ans:"PENGUIN"  },
+  { sc:"RORPAT",   ans:"PARROT"   },
+];
+
+// ╔═══════════════════════════════════════════╗
+// ║                SCORING                    ║
+// ╚═══════════════════════════════════════════╝
+
+let score = 0, answered = 0;
+const TOTAL = mcData.length + fillAData.length + fillBData.length + tfData.length + unsData.length;
+
+function award(pts, x, y){
+  score += pts; answered++;
+  updateScore();
+  spawnToast(pts, x, y);
+}
+
+function skip(){
+  answered++;
+  updateScore();
+}
+
+function updateScore(){
+  document.getElementById('scoreVal').textContent  = score + ' pts';
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('progFill').style.width  = pct + '%';
+  document.getElementById('progLabel').textContent = pct + '% Complete';
+  if(answered >= TOTAL) setTimeout(showModal, 800);
+}
+
+function spawnToast(pts, x, y){
+  const t = document.createElement('div');
+  t.className = 'pts-toast';
+  t.textContent = '+' + pts + '⭐';
+  t.style.left = (x || window.innerWidth/2 - 30) + 'px';
+  t.style.top  = (y || 200) + 'px';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1500);
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║             WEB SPEECH API                ║
+// ╚═══════════════════════════════════════════╝
+
+let voices = [];
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged = () => { voices = window.speechSynthesis.getVoices(); };
+  setTimeout(() => { voices = window.speechSynthesis.getVoices(); }, 200);
+}
+
+function speak(word){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = 'en-US';
+  u.rate = 1.0;
+  const fem = voices.find(v =>
+    v.lang.startsWith('en') && (
+      v.name.includes('Female') || v.name.includes('Samantha') ||
+      v.name.includes('Karen')  || v.name.includes('Victoria') ||
+      v.name.includes('Susan')  || v.name.includes('Zira')     ||
+      v.name.includes('Google US English')
+    )
+  );
+  if(fem) u.voice = fem;
+  window.speechSynthesis.speak(u);
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║              BUILD: VOCAB                 ║
+// ╚═══════════════════════════════════════════╝
+
+function buildVocab(){
+  ['animalGrid','objectGrid'].forEach((id, idx) => {
+    const arr = idx === 0 ? animals : objects;
+    const g = document.getElementById(id);
+    arr.forEach(a => {
+      g.innerHTML += `
+        <div class="vocab-card">
+          <div class="vocab-emoji-box">${a.emoji}</div>
+          <div class="vocab-word">${a.word}</div>
+          <div class="vocab-type">${a.type || 'noun'}</div>
+          <button class="btn-speak" onclick="speak('${a.word}')">🔊 Listen</button>
+        </div>`;
+    });
+  });
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║          BUILD: MULTIPLE CHOICE           ║
+// ╚═══════════════════════════════════════════╝
+
+function buildMC(){
+  const c = document.getElementById('mcContainer');
+  mcData.forEach((q, i) => {
+    const opts = q.opts.map((o, j) =>
+      `<button class="mc-opt" id="mc-opt-${i}-${j}" onclick="answerMC(${i},${j},this)">${o}</button>`
+    ).join('');
+    c.innerHTML += `
+      <div class="mc-card" id="mc-${i}">
+        <div class="mc-num">Question ${i+1} of ${mcData.length}</div>
+        <div class="mc-q">${q.q}</div>
+        <div class="mc-opts">${opts}</div>
+        <div class="mc-fb" id="mc-fb-${i}"></div>
+      </div>`;
+  });
+}
+
+function answerMC(qi, chosen, btn){
+  const card = document.getElementById('mc-' + qi);
+  if(card.classList.contains('ok') || card.classList.contains('bad')) return;
+
+  const opts = card.querySelectorAll('.mc-opt');
+  opts.forEach(o => o.disabled = true);
+
+  const fb  = document.getElementById('mc-fb-' + qi);
+  const rect = btn.getBoundingClientRect();
+
+  if(chosen === mcData[qi].ans){
+    btn.classList.add('opt-ok');
+    card.classList.add('ok');
+    fb.textContent = '✅ Correct! Well done! 🌟';
+    fb.className = 'mc-fb show fb-ok';
+    award(10, rect.left, rect.top);
+  } else {
+    btn.classList.add('opt-bad');
+    document.getElementById(`mc-opt-${qi}-${mcData[qi].ans}`).classList.add('opt-ok');
+    card.classList.add('bad');
+    fb.textContent = '❌ Not quite! Correct answer: ' + mcData[qi].opts[mcData[qi].ans];
+    fb.className = 'mc-fb show fb-bad';
+    skip();
+  }
+  saveAuto();
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║           BUILD: FILL IN GAPS             ║
+// ╚═══════════════════════════════════════════╝
+
+function buildFill(){
+  // word bank
+  const wb = document.getElementById('wordBank');
+  wbWords.forEach(w => { wb.innerHTML += `<span class="wb-word">${w}</span>`; });
+
+  // Part A
+  const fa = document.getElementById('fillA');
+  fillAData.forEach((item, i) => {
+    const p = item.sent.split('_______');
+    fa.innerHTML += `
+      <div class="fill-sent">
+        ${p[0] ? `<span>${p[0]}</span>` : ''}
+        <input type="text" class="fill-inp" id="fa-${i}" placeholder="______" oninput="saveAuto()">
+        ${p[1] ? `<span>${p[1]}</span>` : ''}
+      </div>`;
+  });
+
+  // Part B
+  const fb = document.getElementById('fillB');
+  fillBData.forEach((item, i) => {
+    const p = item.sent.split('_______');
+    fb.innerHTML += `
+      <div class="fill-sent">
+        ${p[0] ? `<span>${p[0]}</span>` : ''}
+        <input type="text" class="fill-inp" id="fb-${i}" placeholder="______" oninput="saveAuto()">
+        ${p[1] ? `<span>${p[1]}</span>` : ''}
+      </div>`;
+  });
+}
+
+function checkFillA(){
+  fillAData.forEach((item, i) => {
+    const el = document.getElementById('fa-' + i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toLowerCase() === item.ans.toLowerCase()){
+      el.classList.add('inp-ok'); award(10, 400, 400);
+    } else {
+      el.classList.add('inp-bad'); skip();
+    }
+  });
+  saveAuto();
+}
+
+function checkFillB(){
+  fillBData.forEach((item, i) => {
+    const el = document.getElementById('fb-' + i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toLowerCase() === item.ans.toLowerCase()){
+      el.classList.add('inp-ok'); award(10, 400, 400);
+    } else {
+      el.classList.add('inp-bad'); skip();
+    }
+  });
+  saveAuto();
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║          BUILD: READING QS                ║
+// ╚═══════════════════════════════════════════╝
+
+function buildReading(){
+  const c = document.getElementById('readingQs');
+  readingQs.forEach((q, i) => {
+    c.innerHTML += `
+      <div class="read-q">
+        <div class="read-q-text">${i+1}. ${q}</div>
+        <textarea class="read-ans" id="rq-${i}" placeholder="Write your answer here…" rows="2" oninput="saveAuto()"></textarea>
+      </div>`;
+  });
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║          BUILD: TRUE / FALSE              ║
+// ╚═══════════════════════════════════════════╝
+
+function buildTF(){
+  const c = document.getElementById('tfContainer');
+  tfData.forEach((item, i) => {
+    c.innerHTML += `
+      <div class="tf-card" id="tf-${i}">
+        <div class="tf-num">Statement ${i+1} of ${tfData.length}</div>
+        <div class="tf-stmt">${item.stmt}</div>
+        <div class="tf-btns">
+          <button class="tf-btn tf-t" onclick="answerTF(${i},true,this)">✅ True</button>
+          <button class="tf-btn tf-f" onclick="answerTF(${i},false,this)">❌ False</button>
+        </div>
+        <div class="tf-fb" id="tf-fb-${i}"></div>
+      </div>`;
+  });
+}
+
+function answerTF(i, chosen, btn){
+  const card = document.getElementById('tf-' + i);
+  if(card.classList.contains('ok') || card.classList.contains('bad')) return;
+
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('tf-fb-' + i);
+  const rect = btn.getBoundingClientRect();
+  const correct = tfData[i].ans;
+
+  if(chosen === correct){
+    btn.classList.add('opt-ok');
+    card.classList.add('ok');
+    fb.textContent = '✅ Correct! 🌟';
+    fb.className = 'tf-fb show fb-ok';
+    award(10, rect.left, rect.top);
+  } else {
+    btn.classList.add('opt-bad');
+    btns[correct ? 0 : 1].classList.add('opt-ok');
+    card.classList.add('bad');
+    fb.textContent = '❌ The correct answer is: ' + (correct ? 'True ✅' : 'False ❌');
+    fb.className = 'tf-fb show fb-bad';
+    skip();
+  }
+  saveAuto();
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║           BUILD: UNSCRAMBLE               ║
+// ╚═══════════════════════════════════════════╝
+
+function buildUnscramble(){
+  const c = document.getElementById('unsContainer');
+  unsData.forEach((item, i) => {
+    c.innerHTML += `
+      <div class="uns-row">
+        <span class="uns-scram">${item.sc}</span>
+        <span class="uns-arrow">→</span>
+        <input type="text" class="uns-inp" id="uns-${i}" placeholder="______" oninput="saveAuto()">
+      </div>`;
+  });
+}
+
+function checkUnscramble(){
+  unsData.forEach((item, i) => {
+    const el = document.getElementById('uns-' + i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toUpperCase() === item.ans){
+      el.classList.add('inp-ok'); award(10, 400, 400);
+    } else {
+      el.classList.add('inp-bad'); skip();
+    }
+  });
+  saveAuto();
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║          SAVE / LOAD / RESET              ║
+// ╚═══════════════════════════════════════════╝
+
+function gatherState(){
+  const s = { score, answered, wu:{}, rq:{} };
+
+  for(let i=1;i<=6;i++){
+    const el=document.getElementById('wu'+i); if(el) s.wu[i]=el.value;
+  }
+  readingQs.forEach((_,i)=>{ const el=document.getElementById('rq-'+i); if(el) s.rq[i]=el.value; });
+
+  s.fa={}; fillAData.forEach((_,i)=>{
+    const el=document.getElementById('fa-'+i); if(!el) return;
+    s.fa[i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};
+  });
+  s.fb={}; fillBData.forEach((_,i)=>{
+    const el=document.getElementById('fb-'+i); if(!el) return;
+    s.fb[i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};
+  });
+  s.uns={}; unsData.forEach((_,i)=>{
+    const el=document.getElementById('uns-'+i); if(!el) return;
+    s.uns[i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};
+  });
+  s.mc={}; mcData.forEach((_,q,i)=>{
+    i=q; // trick — forEach: (elem, index)
+  });
+  // Redo forEach correctly
+  mcData.forEach((_,i)=>{
+    const card=document.getElementById('mc-'+i); if(!card) return;
+    s.mc[i]={ok:card.classList.contains('ok'),bad:card.classList.contains('bad'),fb:document.getElementById('mc-fb-'+i)?.textContent||''};
+    mcData[i].opts.forEach((_,j)=>{
+      const opt=document.getElementById(`mc-opt-${i}-${j}`); if(!opt) return;
+      s.mc[i]['o'+j]={ok:opt.classList.contains('opt-ok'),bad:opt.classList.contains('opt-bad'),d:opt.disabled};
+    });
+  });
+  s.tf={}; tfData.forEach((_,i)=>{
+    const card=document.getElementById('tf-'+i); if(!card) return;
+    s.tf[i]={ok:card.classList.contains('ok'),bad:card.classList.contains('bad'),fb:document.getElementById('tf-fb-'+i)?.textContent||''};
+  });
+  return s;
+}
+
+function saveAuto(){
+  try{ localStorage.setItem('beren_eng_v2', JSON.stringify(gatherState())); }catch(e){}
+}
+
+function saveProgress(){
+  saveAuto();
+  showNotif('✅ Progress saved!','n-ok');
+}
+
+function loadProgress(){
+  try{
+    const raw=localStorage.getItem('beren_eng_v2'); if(!raw) return;
+    const s=JSON.parse(raw);
+    score=s.score||0; answered=s.answered||0; updateScore();
+
+    Object.entries(s.wu||{}).forEach(([k,v])=>{ const el=document.getElementById('wu'+k); if(el) el.value=v; });
+    Object.entries(s.rq||{}).forEach(([k,v])=>{ const el=document.getElementById('rq-'+k); if(el) el.value=v; });
+
+    const restoreInput=(prefix,data,state)=>{
+      data.forEach((_,i)=>{
+        const d=state[i]; if(!d) return;
+        const el=document.getElementById(prefix+i); if(!el) return;
+        el.value=d.v; if(d.d) el.disabled=true;
+        if(d.ok)  el.classList.add('inp-ok');
+        if(d.bad) el.classList.add('inp-bad');
+      });
+    };
+    restoreInput('fa-',fillAData,s.fa||{});
+    restoreInput('fb-',fillBData,s.fb||{});
+
+    Object.entries(s.uns||{}).forEach(([i,d])=>{
+      const el=document.getElementById('uns-'+i); if(!el) return;
+      el.value=d.v; if(d.d) el.disabled=true;
+      if(d.ok)  el.classList.add('inp-ok');
+      if(d.bad) el.classList.add('inp-bad');
+    });
+
+    Object.entries(s.mc||{}).forEach(([i,d])=>{
+      const card=document.getElementById('mc-'+i); if(!card) return;
+      if(d.ok)  card.classList.add('ok');
+      if(d.bad) card.classList.add('bad');
+      const fb=document.getElementById('mc-fb-'+i);
+      if(fb&&d.fb){ fb.textContent=d.fb; fb.classList.add('show',d.ok?'fb-ok':'fb-bad'); }
+      mcData[parseInt(i)].opts.forEach((_,j)=>{
+        const opt=document.getElementById(`mc-opt-${i}-${j}`); if(!opt||!d['o'+j]) return;
+        if(d['o'+j].ok)  opt.classList.add('opt-ok');
+        if(d['o'+j].bad) opt.classList.add('opt-bad');
+        if(d['o'+j].d)   opt.disabled=true;
+      });
+    });
+
+    Object.entries(s.tf||{}).forEach(([i,d])=>{
+      const card=document.getElementById('tf-'+i); if(!card) return;
+      if(d.ok)  card.classList.add('ok');
+      if(d.bad) card.classList.add('bad');
+      const fb=document.getElementById('tf-fb-'+i);
+      if(fb&&d.fb){ fb.textContent=d.fb; fb.classList.add('show',d.ok?'fb-ok':'fb-bad'); }
+      card.querySelectorAll('.tf-btn').forEach(b=>{ if(d.ok||d.bad) b.disabled=true; });
+    });
+  }catch(e){}
+}
+
+function confirmReset(){
+  if(confirm('⚠️ Reset everything?\nAll your answers will be deleted!\n(Tüm cevaplar silinecek — emin misin?)')){
+    localStorage.removeItem('beren_eng_v2');
+    location.reload();
+  }
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║            CELEBRATION MODAL              ║
+// ╚═══════════════════════════════════════════╝
+
+function showModal(){
+  const pct = Math.round((score/(TOTAL*10))*100);
+  let emoji='🎉', title='Well Done!';
+  if(pct>=90){ emoji='🏆'; title='Outstanding!'; }
+  else if(pct>=70){ emoji='🌟'; title='Great Job!'; }
+  else if(pct>=50){ emoji='👍'; title='Good Effort!'; }
+  else { emoji='💪'; title='Keep Practising!'; }
+  document.getElementById('mEmoji').textContent = emoji;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mScore').textContent = `You scored ${score} / ${TOTAL*10} points (${pct}%)`;
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║              NOTIFICATION                 ║
+// ╚═══════════════════════════════════════════╝
+
+function showNotif(msg, cls){
+  const n=document.getElementById('notif');
+  n.textContent=msg;
+  n.className='notif '+cls+' show';
+  setTimeout(()=>n.className='notif',2600);
+}
+
+// ╔═══════════════════════════════════════════╗
+// ║                  INIT                     ║
+// ╚═══════════════════════════════════════════╝
+
+window.onload = () => {
+  buildVocab();
+  buildMC();
+  buildFill();
+  buildReading();
+  buildTF();
+  buildUnscramble();
+  loadProgress();
+  if(window.speechSynthesis){
+    voices = window.speechSynthesis.getVoices();
+  }
+};
+</script>
+</body>
+</html>
